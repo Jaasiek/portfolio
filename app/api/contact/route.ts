@@ -1,11 +1,5 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
-
-const contactSchema = z.object({
-  name: z.string().min(2, "Imię musi mieć co najmniej 2 znaki"),
-  email: z.string().email("Podaj prawidłowy adres e-mail"),
-  message: z.string().min(10, "Wiadomość musi mieć co najmniej 10 znaków"),
-});
+import { contactSchema } from "@/lib/schemas";
 
 export async function POST(request: Request) {
   try {
@@ -25,7 +19,7 @@ export async function POST(request: Request) {
     console.log("Contact form submission:", result.data);
 
     return NextResponse.json(
-      { success: true, message: "Wiadomość  zostaławysłana pomyślnie." },
+      { success: true, message: "Wiadomość została wysłana pomyślnie." },
       { status: 200 }
     );
   } catch {

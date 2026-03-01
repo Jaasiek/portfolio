@@ -1,29 +1,25 @@
+// app/layout.tsx
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Toaster } from "@/components/ui/sonner";
+import { Providers } from "./providers"; // Importujemy nowy komponent
 import "./globals.css";
 
-const _inter = Inter({ subsets: ["latin", "latin-ext"] });
-const _jetbrainsMono = JetBrains_Mono({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-inter",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+});
 
 export const metadata: Metadata = {
   title: "Portfolio | Jan Gawlak",
   description:
-    "Portfolio front-end & full-stack developer & Java enthusiast - Jan Gawlak. Projekty, umiejętności, kontakt.",
+    "Portfolio front-end & full-stack developer & Java enthusiast - Jan Gawlak.",
   icons: {
-    icon: [
-      {
-        url: "/j-logo.png",
-      },
-      {
-        url: "/j-logo.png",
-      },
-      {
-        url: "/j-logo.png",
-      },
-    ],
+    icon: "/j-logo.png",
     apple: "/j-logo.png",
   },
 };
@@ -42,17 +38,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pl" suppressHydrationWarning>
-      <body className="font-sans antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-          <Toaster />
-        </ThemeProvider>
-        <Analytics />
+      <body
+        suppressHydrationWarning
+        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}
+      >
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
